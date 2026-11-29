@@ -23,15 +23,16 @@ This role is tested using [GitLab CI](.gitlab-ci.yml) on Debian Trixie, Debian B
 
 See the [ansible-core support matrix](https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html#ansible-core-support-matrix):
 
-| Target distro | Target python | Max Ansible version on control node |
-|---------------|---------------|-------------------------------------|
-| Buster        | 3.7.3         | 2.17.x                              |
-| Bullseye      | 3.9.2         | 2.19.x                              |
-| Bookworm      | 3.11.2        | 2.19.x                              |
-| Trixie        | 3.13.5        | 2.21.x                              |
-| Forky         | 3.13.7        | 2.21.x                              |
-| Jammy         | 3.10.6        | 2.19.x                              |
-| Noble         | 3.12.3        | 2.21.x                              |
+| Target distro   | Target python | Max Ansible version on control node |
+|-----------------|---------------|-------------------------------------|
+| Debian Buster   | 3.7.3         | 2.17.x                              |
+| Debian Bullseye | 3.9.2         | 2.19.x                              |
+| Ubuntu Jammy    | 3.10.6        | 2.19.x                              |
+| Debian Bookworm | 3.11.2        | 2.19.x                              |
+| Ubuntu Noble    | 3.12.3        | 2.21.x                              |
+| Debian Trixie   | 3.13.5        | 2.22.x                              |
+| Debian Forky    | 3.13.7        | 2.22.x                              |
+| Ubuntu Resolute | 3.14.3        | 2.22.x
 
 ## Role variables
 
