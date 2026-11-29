@@ -25,6 +25,7 @@ declare -a core_changelog_urls=(
 "https://raw.githubusercontent.com/ansible-community/ansible-build-data/main/12/CHANGELOG-v12.rst"
 "https://raw.githubusercontent.com/ansible-community/ansible-build-data/main/13/CHANGELOG-v13.rst"
 "https://raw.githubusercontent.com/ansible-community/ansible-build-data/main/14/CHANGELOG-v14.rst"
+"https://raw.githubusercontent.com/ansible-community/ansible-build-data/main/15/CHANGELOG-v15.rst"
 )
 
 echo ""
