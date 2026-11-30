@@ -115,11 +115,27 @@
           tags:
             - debug
 
-        - name: Check that ans_col_version_required is a version string
-          ansible.builtin.assert:
-            that:
-              - ans_col_version_required is ansible.builtin.version('0.0.0', 'gt', version_type='semver')
-            quiet: "{% if (ansible_check_mode | ansible.builtin.bool) or (ansible_verbosity >= 1) %}false{% else %}true{% endif %}"
+        - name: Check ans_col_version_required variable in a block to enable debugging
+          block:
+
+            - name: Check that ans_col_version_required is a version string
+              ansible.builtin.assert:
+                that:
+                  - ans_col_version_required is ansible.builtin.version('0.0.0', 'gt', version_type='semver')
+                quiet: >-
+                  {% if (ansible_check_mode | ansible.builtin.bool) or (ansible_verbosity >= 1) %}false{% else %}true{% endif %}
+                fail_msg: >-
+                  The ans_col_version_required variable should be a semantic version string, but it is set to
+                  {{ ans_col_version_required }}
+
+          rescue:
+
+            - name: Debug ans_col
+              ansible.builtin.debug:
+                var: ans_col
+
+            - name: Fail
+              ansible.builtin.fail:
 
       when: ans_latest_headers.location is not regex('releases$')
 
