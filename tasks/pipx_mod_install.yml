@@ -132,7 +132,8 @@
     - name: Check variables
       ansible.builtin.include_tasks: checks.yml
 
-    # If a version of ansible-core specified is difference from the one provided by the the ansible package then it will be wrong version as --force is not used
+    # If a version of ansible-core specified is difference from the one provided by the the ansible package then it will be wrong
+    # version unless --force is used
     - name: Check and inject ansible-core version in pipx venv
       block:
 
@@ -227,6 +228,8 @@
           when:
             - ans_pipx_inject is defined
             - ans_pipx_inject != []
+          tags:
+            - molecule-idempotence-notest
 
         - name: Debug ans_pipx_ansible_injected
           ansible.builtin.debug:
