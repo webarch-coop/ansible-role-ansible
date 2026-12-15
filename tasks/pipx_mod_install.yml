@@ -215,6 +215,9 @@
             name: ansible
             inject_packages: "{{ ans_pipx_inject }}"
             state: inject
+            # Force is needed for recent versions of pipx, without it the error is
+            # ansible-core is already installed without a recorded source. Inject it separately or pass --force.
+            force: true
             install_apps: true
             install_deps: true
           environment: "{% if ansible_facts.effective_user_id == 0 %}{{ ans_pipx_root_env | default('') }}{% else %}{{ ans_pipx_user_env | default('') }}{% endif %}"

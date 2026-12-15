@@ -221,7 +221,9 @@
 
         - name: Inject PyPI application packages into the Ansible venv
           ansible.builtin.command:
-            cmd: "{{ ans_pipx_path }} inject --include-apps --include-deps ansible {{ ans_pipx_inject_str }}"
+            # Force is needed for recent versions of pipx, without it the error is
+            # ansible-core is already installed without a recorded source. Inject it separately or pass --force.
+            cmd: "{{ ans_pipx_path }} inject --include-apps --include-deps --force ansible {{ ans_pipx_inject_str }}"
           environment: "{% if ansible_facts.effective_user_id == 0 %}{{ ans_pipx_root_env | default('') }}{% else %}{{ ans_pipx_user_env | default('') }}{% endif %}"
           register: ans_pipx_ansible_injected
           changed_when: ("installed package" in ans_pipx_ansible_injected.stdout)
