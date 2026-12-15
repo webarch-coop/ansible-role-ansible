@@ -97,7 +97,6 @@
               {{ ans_latest_headers.location
               | ansible.builtin.urlsplit('path')
               | ansible.builtin.basename
-              | ansible.builtin.string
               | ansible.builtin.regex_replace('^v') }}
 
         - name: Debug ans_col_version_latest

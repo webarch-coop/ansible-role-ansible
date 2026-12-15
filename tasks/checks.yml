@@ -34,7 +34,7 @@
 
     - name: Set a fact for the pipx version
       ansible.builtin.set_fact:
-        ans_pipx_version: "{{ ans_pipx_executable_check.stdout | trim | string }}"
+        ans_pipx_version: "{{ ans_pipx_executable_check.stdout | trim }}"
 
     - name: Pipx version
       ansible.builtin.debug:
@@ -144,7 +144,7 @@
 
         - name: Set a fact for the Ansible .deb version when not Ubuntu Jammy
           ansible.builtin.set_fact:
-            ans_installed_version: "{{ ansible_facts.packages.ansible[0].version | ansible.builtin.regex_replace('[+].*$') | string }}"
+            ans_installed_version: "{{ ansible_facts.packages.ansible[0].version | ansible.builtin.regex_replace('[+].*$') }}"
           when:
             - ansible_facts.distribution_release != "jammy"
             - ("ansible" in ansible_facts.packages)
@@ -165,7 +165,7 @@
 
         - name: Set a fact for the .deb package ansible-core version
           ansible.builtin.set_fact:
-            ans_core_installed_version: "{{ ansible_facts.packages | community.general.json_query(ans_deb_version_jmespath_query) | ansible.builtin.regex_replace('[-][0-9a-zA-Z.]{1,}$') | string }}"
+            ans_core_installed_version: "{{ ansible_facts.packages | community.general.json_query(ans_deb_version_jmespath_query) | ansible.builtin.regex_replace('[-][0-9a-zA-Z.]{1,}$') }}"
 
         - name: Ansible core installed version
           ansible.builtin.debug:
@@ -402,7 +402,7 @@
 
     - name: Set a fact for the pipx package version
       ansible.builtin.set_fact:
-        ans_pipx_package_version: "{{ ansible_facts.packages.pipx[0].version | regex_replace('[-~].*$') | string }}"
+        ans_pipx_package_version: "{{ ansible_facts.packages.pipx[0].version | regex_replace('[-~].*$') }}"
 
     - name: Pipx package version
       ansible.builtin.debug:

@@ -45,7 +45,7 @@
 
     - name: Set a fact for the pipx version
       ansible.builtin.set_fact:
-        molecule_pipx_version: "{{ molecule_pipx_executable_check.stdout | trim | string }}"
+        molecule_pipx_version: "{{ molecule_pipx_executable_check.stdout | trim }}"
 
     - name: Pipx version
       ansible.builtin.debug:

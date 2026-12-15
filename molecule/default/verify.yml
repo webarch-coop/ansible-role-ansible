@@ -25,7 +25,7 @@
 
     - name: Set a fact for the results of ls -l /usr/local/bin
       ansible.builtin.set_fact:
-        molecule_root_usr_local_bin: "{{ molecule_root_usr_local_bin_ls.stdout | string | community.general.jc('ls') | community.general.json_query('[?link_to].{symlink: filename,dest: link_to}') }}"
+        molecule_root_usr_local_bin: "{{ molecule_root_usr_local_bin_ls.stdout | community.general.jc('ls') | community.general.json_query('[?link_to].{symlink: filename,dest: link_to}') }}"
 
     - name: Debug ls symlinks in /usr/local/bin
       ansible.builtin.debug:
